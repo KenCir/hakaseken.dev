@@ -1,6 +1,8 @@
 .next
+.cloudflare
 out
 node_modules
 package.json
 pnpm-lock.yaml
 pnpm-workspace.yaml
+.agents
