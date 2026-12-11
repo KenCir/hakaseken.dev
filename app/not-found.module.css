@@ -1,0 +1,36 @@
+.halo {
+  position: relative;
+  width: 0.86em;
+  height: 0.42em;
+  border: 0.022em solid currentColor;
+  border-radius: 50%;
+  transform: rotate(8deg);
+  filter: drop-shadow(0 0 0.025em #dce6ff) drop-shadow(0 0 0.08em #becdff73);
+}
+
+/* The small point on the front edge echoes the halo in the avatar. */
+.halo::after {
+  content: '';
+  position: absolute;
+  left: 56%;
+  bottom: -0.045em;
+  width: 0.08em;
+  height: 0.08em;
+  border-right: 0.014em solid currentColor;
+  border-bottom: 0.014em solid currentColor;
+  background: var(--background);
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .halo {
+    animation: settle 350ms ease-out;
+  }
+
+  @keyframes settle {
+    from {
+      transform: translateY(-6px) rotate(8deg);
+      filter: drop-shadow(0 0 0.04em #eef3ff) drop-shadow(0 0 0.12em #becdff99);
+    }
+  }
+}
